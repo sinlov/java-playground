@@ -19,8 +19,11 @@ playgroundDependDefault:
 playgroundDependCompileClasspath:
 	${ENV_GRADLE_WRAPPER_EXEC} :$(playgroundGradleName):dependencies --configuration compileClasspath
 
-playgroundDependentComponents:
-	${ENV_GRADLE_WRAPPER_EXEC} :$(playgroundGradleName):dependentComponents
+playgroundOutgoingVariants:
+	${ENV_GRADLE_WRAPPER_EXEC} :$(playgroundGradleName):outgoingVariants
+
+playgroundResolvableConfigurations:
+	${ENV_GRADLE_WRAPPER_EXEC} :$(playgroundGradleName):resolvableConfigurations
 
 playgroundTest:
 	${ENV_GRADLE_WRAPPER_EXEC} :$(playgroundGradleName):test
@@ -38,6 +41,10 @@ help-playground-gradle:
 	@echo "make playgroundDependencies           -> $(playgroundGradleName) full dependencies"
 	@echo "make playgroundDependDefault          -> $(playgroundGradleName) dependencies of default"
 	@echo "make playgroundDependCompileClasspath -> $(playgroundGradleName) dependencies of compileClasspath"
-	@echo "make playgroundDependentComponents    -> $(playgroundGradleName) dependentComponents"
+	@echo "make playgroundOutgoingVariants       -> $(playgroundGradleName) outgoing variants"
+	@echo "make playgroundResolvableConfigurations -> $(playgroundGradleName) resolvable configurations"
+	@echo "make playgroundClean                  -> $(playgroundGradleName) clean build"
 	@echo "make playgroundTest                   -> $(playgroundGradleName) test case"
+	@echo "make playgroundTestInfo               -> $(playgroundGradleName) clean and test with --info"
+	@echo "make playgroundJacocoTestReport       -> $(playgroundGradleName) jacoco coverage report"
 	@echo ""

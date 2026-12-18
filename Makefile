@@ -1,11 +1,11 @@
 .PHONY: test check clean build dist all
 
-env:
-	java --version
-	@gradle -v
-
 include z-gradle-base.mk
 include playground/z-gradle.mk
+
+env:
+	java -version
+	@${ENV_GRADLE_WRAPPER_EXEC} -v
 
 help: helpGradleBase help-playground-gradle
 	@echo "more task see makefile!"

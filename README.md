@@ -12,8 +12,9 @@ This is java playground
 | item | version | can use version |
 |:------------|:--------|:------------------------|
 | java        | 1.8+ | ![](https://img.shields.io/badge/-Java-007396?logo=Java&logoColor=white&style=) |
-| gradle      | 6.5.+ | [![](https://img.shields.io/badge/-Gradle-02303A?logo=Gradle&logoColor=white&style=)](https://gradle.org/install/) |
-| junit       | 4.12 | [![](https://img.shields.io/maven-central/v/junit/junit.svg?label=latest%20release)](https://search.maven.org/search?q=g:junit%20AND%20a:junit) |
+| jdk (runtime) | 17+ | Run Gradle 9 with JDK 17 or newer; Java sources target 1.8 |
+| gradle      | 9.9.4 (wrapper) | [![](https://img.shields.io/badge/-Gradle-02303A?logo=Gradle&logoColor=white&style=)](https://gradle.org/install/) |
+| junit       | 4.13.2 | [![](https://img.shields.io/maven-central/v/junit/junit.svg?label=latest%20release)](https://search.maven.org/search?q=g:junit%20AND%20a:junit) |
 
 more package version see [package.gradle](package.gradle)
 
@@ -28,7 +29,15 @@ make init
 
 # test
 make playgroundTest
+
+# coverage report
+make playgroundJacocoTestReport
 ```
+
+- Tests use JUnit 4 through `junit-vintage-engine` on the JUnit Platform.
+- Coverage HTML report: `playground/build/reports/jacocoHtml/index.html`.
+- Coverage XML report: `playground/build/reports/jacoco/test/jacocoTestReport.xml`.
+- Requires JDK 17+ to run Gradle 9; compiled Java sources remain compatible with Java 1.8.
 
 # Module
 

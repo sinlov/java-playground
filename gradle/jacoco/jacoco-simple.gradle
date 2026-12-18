@@ -27,28 +27,22 @@ def excludes = [
         '**/*_Factory*.*',
 ]
 
-def jacoco_version = "0.8.6"
+def jacoco_version = "0.8.16"
 
 jacoco {
     toolVersion = jacoco_version
-//    def javaClass = fileTree(dir: "${buildDir}/classes/java/main", excludes: excludes)
-//    def kotlinClasses = fileTree(dir: "${buildDir}/classes/kotlin/main", excludes: excludes)
-    excludes = [
-            excludes,
-            "**/com/sinlov/java/playground/javamock/*",
-    ]
 }
 
 jacocoTestReport {
     dependsOn test // tests are required to run before generating the report
-}
-
-jacocoTestReport {
+    classDirectories.setFrom(files(classDirectories.files.collect {
+        fileTree(dir: it, exclude: excludes + ["**/com/sinlov/java/playground/javamock/*"])
+    }))
     reports {
-        csv.enabled false
-        xml.enabled true
-        html.enabled true
-        html.destination file("$buildDir/reports/jacocoHtml")
+        csv.required = false
+        xml.required = true
+        html.required = true
+        html.outputLocation = layout.buildDirectory.dir("reports/jacocoHtml")
     }
 //    reportsDirectory = file("$buildDir/customJacocoReportDir")
 

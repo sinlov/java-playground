@@ -20,7 +20,8 @@ dependencies {
     // testCompile test_implement.junit
     testImplementation test_implement.junit
     testImplementation test_implement.org_testng_testng
-    // https://docs.gradle.org/4.6/release-notes.html
+    // https://docs.gradle.org/current/userguide/upgrading_version_8.html#test_framework_implementation_dependencies
+    testRuntimeOnly test_implement.org_junit_platform_junit_platform_launcher
     testRuntimeOnly test_implement.org_junit_vintage_junit_vintage_engine
 
     // compile base_depend.commons_cli
@@ -36,6 +37,7 @@ test {
         events "PASSED", "FAILED", "SKIPPED"
     }
     failFast = true
+    jvmArgs '--add-opens=java.base/java.lang=ALL-UNNAMED'
     jacoco {
 //        enabled = false
         includeNoLocationClasses = false
